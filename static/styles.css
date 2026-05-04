@@ -1,0 +1,81 @@
+
+:root {
+  --bg: #08111f;
+  --panel: rgba(12, 24, 44, 0.85);
+  --panel-2: rgba(19, 35, 63, 0.92);
+  --border: rgba(255,255,255,0.09);
+  --text: #edf4ff;
+  --muted: #93a7c7;
+  --accent: #41d1ff;
+  --accent-2: #8b5cf6;
+  --good: #22c55e;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top left, #10284f 0%, #08111f 45%, #050a14 100%);
+}
+.app-shell { display: grid; grid-template-columns: 320px 1fr; min-height: 100vh; }
+.sidebar { padding: 24px; border-right: 1px solid var(--border); background: rgba(5,10,20,0.5); backdrop-filter: blur(12px); }
+.content { padding: 24px; }
+.brand { font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+.subbrand { color: var(--muted); margin-top: 4px; }
+.panel {
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+}
+.controls { margin-top: 24px; padding: 20px; }
+.controls h3 { margin-top: 0; }
+label { display: block; margin-bottom: 14px; color: var(--muted); font-size: 14px; }
+select, input[type="range"] {
+  width: 100%; margin-top: 8px;
+}
+select {
+  background: #0e1c34; color: var(--text); border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px;
+}
+.range-value { display: inline-block; margin-top: 6px; color: var(--text); font-size: 12px; }
+.btn-primary {
+  width: 100%; border: 0; cursor: pointer; color: #03111c; font-weight: 800; margin-top: 8px;
+  background: linear-gradient(90deg, var(--accent), #7dd3fc, #d8b4fe); border-radius: 16px; padding: 14px 16px;
+}
+.small { font-size: 12px; }
+.muted { color: var(--muted); }
+.hero-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; }
+.hero-card { padding: 22px; }
+.hero-card.large { min-height: 240px; }
+.hero-header { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+.eyebrow { color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+.hero-card h1 { margin: 8px 0 12px; font-size: 32px; line-height: 1.05; max-width: 900px; }
+.lead { color: var(--muted); max-width: 900px; }
+.score-pill, .pill {
+  background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 999px; padding: 10px 14px; display: inline-flex; align-items: center;
+}
+.stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.stat-card { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 18px; padding: 14px; }
+.stat-card span { display:block; color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+.stat-card strong { font-size: 20px; }
+.compact { display: flex; flex-direction: column; justify-content: space-between; }
+.big-number { font-size: 56px; font-weight: 800; line-height: 1; margin-top: 16px; }
+.metric-label { color: var(--muted); margin-top: 8px; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.small-box { margin-top: 18px; padding: 14px; border-radius: 18px; border: 1px solid var(--border); background: rgba(255,255,255,.03); }
+.anim-card { margin-top: 18px; padding: 18px; }
+.card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+#trafficCanvas { width: 100%; height: 300px; display: block; border-radius: 18px; background: linear-gradient(180deg, #0d1b2e, #13243d 45%, #0c1729); }
+.charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.chart-panel { padding: 16px; min-height: 360px; }
+.full-width { grid-column: 1 / -1; }
+.chart { width: 100%; height: 300px; }
+@media (max-width: 1100px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+  .hero-grid, .charts-grid { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

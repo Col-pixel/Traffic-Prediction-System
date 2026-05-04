@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligent Traffic Prediction System</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">🚦 Traffic AI</div>
+        <div class="subbrand">Production dashboard</div>
+      </div>
+      <div class="panel controls">
+        <h3>Scenario controls</h3>
+        <label>Junction
+          <select id="junction">
+            <option value="1">Junction 1</option>
+            <option value="2">Junction 2</option>
+            <option value="3">Junction 3</option>
+            <option value="4">Junction 4</option>
+          </select>
+        </label>
+        <label>Day of week
+          <select id="day">
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+            <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+          </select>
+        </label>
+        <label>Hour of travel
+          <input id="hour" type="range" min="0" max="23" value="8" oninput="hourValue.textContent=this.value + ':00'">
+          <span id="hourValue" class="range-value">8:00</span>
+        </label>
+        <label>Weather mode
+          <select id="weather">
+            <option>Clear</option><option>Cloudy</option><option>Rain</option><option>Storm</option><option>Fog</option>
+          </select>
+        </label>
+        <label>Rain intensity
+          <input id="rain_intensity" type="range" min="0" max="100" value="0" oninput="rainValue.textContent=this.value + '%'">
+          <span id="rainValue" class="range-value">0%</span>
+        </label>
+        <label>Visibility (km)
+          <input id="visibility_km" type="range" min="1" max="10" step="0.5" value="10" oninput="visValue.textContent=this.value + ' km'">
+          <span id="visValue" class="range-value">10 km</span>
+        </label>
+        <label>Nearby event pressure
+          <input id="event_pressure" type="range" min="0" max="100" value="0" oninput="eventValue.textContent=this.value + '%'">
+          <span id="eventValue" class="range-value">0%</span>
+        </label>
+        <button class="btn-primary" id="predictBtn">Run prediction</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero-grid">
+        <div class="hero-card large">
+          <div class="hero-header">
+            <div>
+              <div class="eyebrow">Model</div>
+              <h1>An Intelligent Traffic Prediction System Using Regression and Time Series Analysis</h1>
+            </div>
+            <div class="score-pill">R² {{ '%.3f'|format(metrics.r2) }}</div>
+          </div>
+          <p class="lead">Forecast traffic by junction, day, hour, and operating conditions. The engine combines supervised regression with recursive time-series forecasting for scenario-based planning.</p>
+          <div class="stat-row">
+            <div class="stat-card"><span>MAE</span><strong>{{ '%.2f'|format(metrics.mae) }}</strong></div>
+            <div class="stat-card"><span>Train rows</span><strong>{{ metrics.train_rows }}</strong></div>
+            <div class="stat-card"><span>Validation rows</span><strong>{{ metrics.test_rows }}</strong></div>
+            <div class="stat-card"><span>Last dataset time</span><strong>{{ metrics.last_timestamp[:16].replace('T',' ') }}</strong></div>
+          </div>
+        </div>
+        <div class="hero-card compact">
+          <div class="eyebrow">Live scenario output</div>
+          <div class="big-number" id="predVehicles">--</div>
+          <div class="metric-label">predicted vehicles / hour</div>
+          <div class="pill-row">
+            <span class="pill" id="trafficState">Waiting</span>
+            <span class="pill" id="speedKph">-- kph</span>
+            <span class="pill" id="congestionIndex">--% congestion</span>
+          </div>
+          <div class="small-box">
+            <div>Target slot</div>
+            <strong id="targetSlot">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="anim-card panel">
+        <div class="card-title-row">
+          <h3>Traffic flow simulation</h3>
+          <div class="muted">Road speed and density adapt to the current prediction.</div>
+        </div>
+        <canvas id="trafficCanvas" width="1200" height="300"></canvas>
+      </section>
+
+      <section class="charts-grid">
+        <div class="panel chart-panel"><div class="card-title-row"><h3>Hourly traffic profile</h3></div><div id="hourlyChart" class="chart"></div></div>
+        <div class="panel chart-panel"><div class="card-title-row"><h3>Weekday demand</h3></div><div id="weekdayChart" class="chart"></div></div>
+        <div class="panel chart-panel"><div class="card-title-row"><h3>Monthly trend by junction</h3></div><div id="monthlyChart" class="chart"></div></div>
+        <div class="panel chart-panel"><div class="card-title-row"><h3>Hour × day heatmap</h3></div><div id="heatmapChart" class="chart"></div></div>
+        <div class="panel chart-panel"><div class="card-title-row"><h3>Actual vs predicted validation</h3></div><div id="validationChart" class="chart"></div></div>
+        <div class="panel chart-panel"><div class="card-title-row"><h3>Junction volume share</h3></div><div id="shareChart" class="chart"></div></div>
+        <div class="panel chart-panel full-width"><div class="card-title-row"><h3>24-hour forecast under current scenario</h3></div><div id="forecastChart" class="chart"></div></div>
+      </section>
+    </main>
+  </div>
+  <script>window.initialMetrics = {{ metrics|tojson }};</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
